@@ -208,7 +208,7 @@ export const productRules = {
       requiredUserStatus: 'slp',
       lockedUserStatus: 'slp',
       processing:
-        'Selecting Snore replaces the user’s status with sleep. Keep sleep locked while Snore is selected and discard the previous status.',
+        'Selecting Snore replaces the user’s status with sleep. Keep sleep locked while Snore is selected and discard the previous status. When switching from Snore to another move, clear the user’s status.',
     }),
     move('status-from-user', 'facade', {
       inputs: ['status'],

@@ -410,14 +410,19 @@ function applyMoveSelection(
   input: ChampionsMatchupInput,
   data: MoveData,
 ): ChampionsDamageInput {
+  const previousMoveId = toID(input.move);
   const selected: ChampionsDamageInput = { ...input, move: data.name };
-  if (data.id !== 'payback' || toID(input.move) !== data.id) {
+  if (data.id !== 'payback' || previousMoveId !== data.id) {
     delete selected.moveConditionSatisfied;
   }
   if (data.id === 'snore') {
     requireObject(input.attacker, 'attacker');
     checkOption(input.attacker.status, statusOptions, 'attacker.status');
     selected.attacker = { ...input.attacker, status: 'slp' };
+  } else if (previousMoveId === 'snore') {
+    requireObject(input.attacker, 'attacker');
+    selected.attacker = { ...input.attacker };
+    delete selected.attacker.status;
   }
   return selected;
 }
