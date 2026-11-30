@@ -552,7 +552,7 @@ test('Mud-Slap deals damage without a rank toggle; Acid Spray keeps its Special 
   );
 });
 
-test('selecting Snore replaces the user status with sleep until another status is chosen', () => {
+test('selecting Snore replaces the user status with sleep', () => {
   const defender = pokemon('hippowdon', { status: 'par' });
   for (const status of [
     undefined,
@@ -577,10 +577,6 @@ test('selecting Snore replaces the user status with sleep until another status i
     assert.equal(direct.attacker.status, 'slp');
     assert.equal(direct.defender.status, 'par');
     assert.ok(direct.range()[0] > 0);
-    assert.equal(
-      selectChampionsMove(selected, 'earthquake').attacker.status,
-      'slp',
-    );
   }
   const input = {
     attacker: pokemon('garchomp', { status: 'brn' }),
@@ -596,6 +592,37 @@ test('selecting Snore replaces the user status with sleep until another status i
         move: 'snore',
       }),
     ChampionsInputError,
+  );
+});
+
+test("leaving Snore clears only the user's status", () => {
+  const attacker = pokemon('garchomp', {
+    item: 'softsand',
+    hpPercent: 80,
+    statPoints: { atk: 32 },
+  });
+  const input = {
+    attacker: { ...attacker, status: 'brn' },
+    defender: pokemon('hippowdon', { ability: 'sandforce', status: 'par' }),
+    move: 'earthquake',
+  };
+
+  const selected = selectChampionsMove(input, 'snore');
+  assert.equal(selected.attacker.status, 'slp');
+  assert.equal(selectChampionsMove(selected, 'Snore').attacker.status, 'slp');
+
+  const cleared = selectChampionsMove(selected, 'earthquake');
+  assert.deepEqual(cleared, { ...input, move: 'Earthquake', attacker });
+  assert.equal(selected.attacker.status, 'slp');
+  assert.equal(input.attacker.status, 'brn');
+
+  const manuallyAsleep = {
+    ...cleared,
+    attacker: { ...cleared.attacker, status: 'slp' },
+  };
+  assert.equal(
+    selectChampionsMove(manuallyAsleep, 'dragonclaw').attacker.status,
+    'slp',
   );
 });
 

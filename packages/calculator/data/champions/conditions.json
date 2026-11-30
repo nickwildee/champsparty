@@ -563,7 +563,7 @@
         "scope": "pokemon",
         "requiredUserStatus": "slp",
         "lockedUserStatus": "slp",
-        "processing": "Selecting Snore replaces the user’s status with sleep. Keep sleep locked while Snore is selected and discard the previous status."
+        "processing": "Selecting Snore replaces the user’s status with sleep. Keep sleep locked while Snore is selected and discard the previous status. When switching from Snore to another move, clear the user’s status."
       },
       {
         "id": "status-from-user",
